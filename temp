@@ -1,0 +1,269 @@
+# Angular 22 open-source UI libraries for production
+
+## Executive summary
+
+Angular 22 was released on June 3, 2026 and is currently in active support. Its official compatibility envelope is TypeScript `>=6.0.0 <6.1.0`, RxJS `^6.5.3 || ^7.4.0`, and supported Node.js lines `^22.22.3`, `^24.15.0`, or `^26.0.0`. Angular 22 also makes Signal Forms, Angular Aria, and zoneless change detection production-ready pieces of the platform. citeturn16search0turn16search3turn16search4
+
+After screening the actively maintained free/open-source Angular UI libraries for an Angular 22 support statement, compatible peer range, or credible current Angular 22 evidence, my production ranking is:
+
+| Rank | Library | Score / 100 | Production judgment |
+|---|---|---:|---|
+| 1 | **Angular Material + CDK** | **92.5** | Safest general production default |
+| 2 | **Taiga UI** | **90.7** | Best broad FOSS component suite, especially for data-heavy apps |
+| 3 | **NG-ZORRO** | **88.8** | Excellent enterprise/admin choice with very deep component coverage |
+| 4 | **Spartan** | **85.3** | Best modern headless/design-system option, but younger |
+| 5 | **ng-bootstrap** | **82.2** | Very good when Bootstrap is already the design foundation |
+| 6 | **ngx-bootstrap** | **72.1** | Viable, but Angular 22's zoneless-only requirement and current issue profile raise migration risk |
+
+The top three are close for different reasons. Angular Material wins because its Angular compatibility, accessibility engineering, test harnesses, maintenance model, and CDK integration reduce long-term risk. Its weak point is component breadth: it deliberately stops short of an advanced enterprise data grid, charts, file upload, rich-text editing, and several specialist controls. The project explicitly treats internationalization, accessibility, testing, customization, and minimized performance cost as quality requirements, and Material/CDK follow Angular's own support policy. citeturn5view0turn19search0turn19search3turn19search10
+
+Taiga UI is the strongest challenger. Taiga 5 documents Angular `^19.0.0` through "latest", has more than 130 components plus more than 100 directives, is explicitly tree-shakable through secondary entry points, uses strict TypeScript and OnPush patterns, has separate chart/mobile/table packages, strong i18n/RTL support, and ships unusually practical Jest and integration-testing support. Current 5.21.0 was released on August 24, 2026. The one caveat is wording: its compatibility table includes Angular 22 through "latest" rather than naming Angular 22 explicitly. citeturn2search1turn2search7turn17search0turn17search1turn17search2
+
+NG-ZORRO is arguably the best choice when the product resembles a dense enterprise console. Version 22.0.1 explicitly supports Angular `^22.0.0`; the library has more than 70 components, extensive table functionality, file upload, tree controls, cascader, transfer, date/time components, responsive grid support, dozens of locales, SSR and Electron support, complete TypeScript types, OnPush operation, and separate component imports. Its relative weakness is accessibility assurance: there is useful ARIA work in the implementation and release history, but I found less centralized, testable accessibility policy documentation than Angular Material, Clarity, or Spartan provide. citeturn18search1turn18search5turn18search6turn16search1
+
+Spartan is the interesting newer option. Its "Brain" layer consists of unstyled Angular accessibility primitives that own ARIA behavior, keyboard navigation, and focus management; "Helm" provides shadcn-style Tailwind components whose styling source is copied into the application. It is signal-oriented, SSR-compatible and zoneless-ready, and its maintainers say they use comprehensive real-browser end-to-end testing for interaction, focus, keyboard, and ARIA behavior. Version 1.3.2 was released on August 20, 2026. I would use it in production, but only with a stronger application-level regression suite than I would require for Material because the project is young and has undergone rapid Angular 22-era fixes. citeturn4search9turn4search3turn15search0
+
+There are three important exclusions. **PrimeNG 22 is no longer open source**. PrimeTek says existing MIT PrimeNG releases remain MIT, while new major versions beginning with PrimeNG 22 are distributed under the new PrimeUI license. PrimeNG therefore fails the FOSS requirement even though a free Community license may apply to qualifying organizations. citeturn8search2turn8search5turn8search7turn21search7 **Nebular** is also excluded: its Angular 22 support request remains open and explicitly says the latest version does not officially support Angular 22. citeturn21search1 **Clarity 18.2.2** deserves watching, especially because of its strong WCAG 2.1 AA work and advanced datagrid, but its published Angular support statements currently name Angular 20/21 rather than Angular 22. Its peer dependencies were changed to `>=21.1.0`, which technically admits Angular 22, but I do not treat an open-ended peer dependency as an official Angular 22 support commitment. citeturn22view0turn22view1turn23search10
+
+**My practical shortlist:** use Angular Material when risk and accessibility governance dominate; Taiga UI when you want the broadest Angular-native FOSS toolkit; NG-ZORRO for dense enterprise/admin software; Spartan when your organization wants to own the visual design system rather than adopt Material, Ant Design, or Taiga's appearance.
+
+## Scope and Angular 22 compatibility
+
+The cutoff for this assessment is **August 27, 2026**. "Compatible" is deliberately stricter here than "npm installs without an error." I looked for official compatibility tables, peer-version statements, migration guides, releases after Angular 22, and Angular 22-specific bug reports or fixes. Angular itself considers v22 actively supported until approximately June 2027, followed by LTS until June 2028. citeturn16search0turn16search3
+
+| Library | Current version reviewed | Angular 22 evidence | Angular versions stated/tested | Compatibility confidence |
+|---|---|---|---|---|
+| **Angular Material / CDK** | 22.1.x stable line, with v22.2 prereleases visible in current docs | Material/CDK are maintained in the Angular repository, use the same Angular release line, and follow the framework's support/release policy. Current documentation is running the v22 line. citeturn5view0turn19search1 | Angular 22.x. Broader cross-major policy follows Angular's own supported releases. | **Very high** |
+| **NG-ZORRO** | 22.0.1, Aug. 7, 2026 | Official statement: NG-ZORRO keeps the same major version as `@angular/core` and "now supports Angular ^22.0.0." citeturn18search1turn16search1 | Explicit `^22.0.0` | **Very high** |
+| **Taiga UI** | 5.21.0, Aug. 24, 2026 | Taiga 5 compatibility is documented as Angular `^19.0.0` through "latest"; v5.21 was released well after Angular 22. citeturn2search1turn2search7 | Angular 19 through latest, therefore includes 22. Angular 22 is not individually named. | **High** |
+| **ng-bootstrap** | 21.0.0, Jun. 22, 2026 | Release explicitly bumps the minimum required Angular version to **22.0.0**. Official compatibility table maps ng-bootstrap 21.x to Angular `^22.0.0`. citeturn14search0turn3search0 | Angular `^22.0.0` | **Very high** |
+| **ngx-bootstrap** | 22.0.0, Aug. 12, 2026 | v22 requires Angular 22+ and TypeScript 6. The major caveat is that v22 is **zoneless-only**. citeturn3search5turn3search6 | Angular 22+, TypeScript 6, zoneless Angular configuration | **High, configuration-sensitive** |
+| **Spartan** | 1.3.2, Aug. 20, 2026 | Current project work includes Angular 22 Signal Forms guidance and Angular 22 fixes; the v1 transition raised the minimum framework level to Angular 21. I found no single formal compatibility table that says the entire current library supports "Angular 22.x", so the explicit support statement is **unspecified**. citeturn4search4turn4search5turn15search0 | Minimum Angular 21 in current v1-era guidance; Angular 22 actively exercised in docs/issues | **Medium-high** |
+
+The release timing also matters. All six ranked projects have either shipped an Angular 22-specific major or issued current releases after Angular 22 arrived:
+
+```mermaid
+timeline
+    title Angular 22 ecosystem alignment in 2026
+    2026-06-03 : Angular 22 released
+    2026-06-22 : ng-bootstrap 21.0.0
+    2026-07-21 : NG-ZORRO 22.0.0
+    2026-08-07 : NG-ZORRO 22.0.1
+    2026-08-12 : ngx-bootstrap 22.0.0
+    2026-08-20 : Spartan 1.3.2
+    2026-08-24 : Taiga UI 5.21.0
+    2026-08-25 : Angular Material 22.1.x patch line
+```
+
+Those dates come from Angular's release policy and the projects' official release histories. citeturn16search3turn14search0turn16search1turn3search5turn15search0turn2search7
+
+Clarity illustrates why I did not simply interpret peer dependency ranges as support policy. Clarity 18 changed Angular/CDK peer dependencies to versions "above 21.1.0", and v18.2.2 was released on August 11, 2026, but the team's own discussion says the release supports Angular 20/21 and does not make an Angular 22 claim. Angular 22 may work, yet that is materially different from a library committing to test and fix Angular 22 defects. citeturn22view0turn22view1
+
+## Component coverage and engineering characteristics
+
+The matrix below uses `✓` for a first-party/core capability, `◐` where the capability comes through a companion package, recipe, CDK, CSS framework, or partial implementation, and `—` where I found no comparable first-party component in the reviewed documentation. Component families deliberately matter more than raw component counts. Ten variants of an input do not compensate for the absence of a table or accessible overlay system. The source lists are the current Material catalog, NG-ZORRO's 70+ catalog, Taiga's 130+ component/directive ecosystem, the Bootstrap wrapper documentation, and Spartan's Brain/Helm documentation. citeturn19search10turn18search1turn2search1turn3search0turn3search6turn4search9
+
+| Component family | Angular Material | Taiga UI | NG-ZORRO | Spartan | ng-bootstrap | ngx-bootstrap |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|
+| Buttons / button groups | ✓ | ✓ | ✓ | ✓ | ◐ | ◐ |
+| Input / form controls | ✓ | ✓ | ✓ | ✓ | ◐ | ◐ |
+| Select / autocomplete / combobox | ✓ | ✓ | ✓ | ✓ | ◐ | ◐ |
+| Checkbox / radio / switch | ✓ | ✓ | ✓ | ✓ | ◐ | ◐ |
+| Date / time controls | ✓ | ✓ | ✓ | ◐ | ✓ | ✓ |
+| Table / data grid | ✓ basic | ✓ rich | ✓ rich | ◐ recipe | — | — |
+| Pagination | ✓ | ✓ | ✓ | ◐ recipe | ✓ | ✓ |
+| Tree / hierarchical controls | ✓ | ✓ | ✓ | ◐ | — | — |
+| Tabs / stepper / navigation | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Dialog / drawer / off-canvas | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Menu / tooltip / popover | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Toast / snackbar / alerts | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| File upload UI | — | ✓ | ✓ | — | — | — |
+| Carousel | — | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Charts | — | ◐ add-on | — | — / app choice | — | — |
+| Virtual scrolling | ◐ CDK | ✓ / integrated | ✓ / CDK-backed | — | — | — |
+| Drag and drop / sortable | ◐ CDK | ◐ | ◐ CDK | — | — | ◐ sortable |
+| Rich-text editor | — | ◐ separate ecosystem | — | — | — | — |
+| Dedicated mobile package/components | — | ◐ add-on-mobile | ◐ separate project | — | — | — |
+
+There is an important distinction inside the "table" row. Angular Material's `mat-table` is a composable table foundation with sorting and pagination available through separate Material/CDK primitives. NG-ZORRO's table is closer to an admin-product widget, with fixed columns and headers, sorting, filtering, paging, virtual scroll, editable cells/rows, nested tables, server-driven usage, and drag-sorting examples. Taiga likewise aims at data-heavy interfaces and has dedicated table/add-on packages. citeturn19search1turn19search3turn13search10turn1search10
+
+The libraries differ even more in their engineering model:
+
+| Library | Accessibility and ARIA | Performance architecture | Theming / customization | TypeScript, docs and testing | Browser, mobile and i18n | Angular ecosystem |
+|---|---|---|---|---|---|---|
+| **Angular Material + CDK** | Accessibility and i18n are explicit quality requirements. The project tests against major screen readers including NVDA/JAWS, VoiceOver, Android Accessibility Suite and ChromeVox. CDK supplies accessibility primitives. citeturn5view0turn19search3 | Modular entry points, CDK primitives and a stated goal of minimizing performance cost. Best suited to importing only the packages actually needed. citeturn5view0 | Material 3 Sass theming plus component-level override APIs; substantial control through design tokens/mixins, although moving heavily customized M2 themes to M3 can require work. citeturn11search22turn19search18 | Native TypeScript. Material provides a component harness for its components, and CDK's harness infrastructure works across unit and browser environments. citeturn12search1turn12search4 | Supports the recent two versions of major browsers under the project's policy and has explicit screen-reader coverage; designed for mobile and desktop. i18n works with Angular's own localization and Material's locale/date abstractions. citeturn5view0turn16search9 | Unmatched: first-party Angular CDK, Angular Aria, Angular CLI, Forms, SSR/hydration patterns. NgRx works normally but is not required. citeturn16search4turn19search3 |
+| **Taiga UI** | Documentation uses semantic HTML/ARIA guidance, includes accessible labeling rules, RTL, and respects `prefers-reduced-motion`; no formal WCAG certification claim was found in the reviewed current docs. citeturn14search2turn17search2turn17search9 | Explicitly fully tree-shakable using secondary entry points. Components use OnPush patterns; the ecosystem also includes event plugins intended to reduce unnecessary change-detection work for high-frequency events. citeturn2search1turn17search6 | CSS custom properties, dark mode, appearances, configurable themes, and LESS/SCSS utilities. Dark mode is exposed as an injectable signal and can follow system preference. citeturn17search5turn17search7 | Strict TypeScript. Dedicated `@taiga-ui/jest-config` supplies browser API mocks; docs cover animation control for Cypress/Playwright-style integration tests. Migration tooling is provided for Angular/Nx projects. citeturn17search0turn17search9turn17search10 | Current browserslist is linked from the project's browser-support page. SSR-safe abstractions are documented. Built-in i18n includes roughly twenty documented language choices plus dynamic loading, and RTL is first-class. Mobile functionality exists as a companion add-on. citeturn17search4turn17search3turn17search1turn17search2 | Angular/Nx installation, Angular CDK dependency where needed, Maskito, Web APIs for Angular, charts, mobile and table add-ons. citeturn17search6turn17search10 |
+| **NG-ZORRO** | Many components expose ARIA semantics and the release history contains accessibility fixes, but I found no central current WCAG/support matrix comparable to Material's screen-reader policy. That lowers the confidence score rather than implying poor accessibility. citeturn13search0turn18search7 | Every component is documented as Angular-native and OnPush; components and their styles can be imported separately. This is good architecture, although the overall suite is large. citeturn18search6turn18search4 | Mature Less-variable theming with extensive Ant Design variables; dark/compact variants exist. Dynamic CSS-variable theming exists but is documented as experimental. citeturn18search3turn13search4 | Written in TypeScript with complete defined types. Documentation and examples are strong, with migration/schematic support. I found no Material-style consumer-facing harness abstraction, so ordinary Angular TestBed/browser testing remains the normal route. citeturn18search1turn18search4 | Official matrix: last two versions of Edge, Firefox, Chrome, Safari, Opera and Electron. SSR supported. Dozens of languages are built in, with Angular `LOCALE_ID`/NG-ZORRO locale integration. Responsive grid and data components are strong. citeturn18search1turn13search1 | Uses Angular CDK infrastructure, including overlay styling, works with Angular CLI schematics and Forms. NgRx is orthogonal. citeturn18search4 |
+| **Spartan** | Brain primitives explicitly own ARIA semantics, keyboard navigation and focus management. The project says its interaction semantics are validated through real-browser E2E tests; recent releases contain direct a11y fixes. This is excellent design, with less long-term field history than Material. citeturn4search9turn15search0 | Signals, standalone components, zoneless readiness, headless primitives and source-level Helm components keep the architecture lean. The application only takes the styled components it chooses to copy/use. citeturn4search9turn4search3 | Extremely high ownership. Brain is unstyled; Helm is Tailwind-based source that becomes part of your application. That is great for branding but makes your team responsible for reconciling upstream style/template changes. citeturn4search9 | Strong TypeScript/Angular API usage. Testing emphasizes comprehensive browser E2E behavior rather than only unit tests. Documentation is modern, but the API is still evolving rapidly. citeturn4search9turn15search0 | SSR-compatible and zoneless-ready. RTL support/examples exist. I found no formal supported-browser matrix or rich built-in message-translation system, so those are application responsibilities. citeturn4search9 | Strong fit with Tailwind, Nx/modern Angular workflows, and TanStack Table recipes. Less coupled to Material/CDK conventions. citeturn15search0 |
+| **ng-bootstrap** | Accessibility work is concrete. Recent releases corrected invalid carousel ARIA, added missing datepicker state attributes, fixed `aria-current` on pagination, and added `aria-controls` to typeahead. There is no broad formal WCAG conformance statement in the sources reviewed. citeturn14search0 | Narrow Angular wrappers around Bootstrap are naturally smaller than full design systems. v20 added component entry points explicitly to improve build speed and slightly reduce bundles; v21 moved accordion to OnPush. citeturn14search0 | Uses Bootstrap 5.3.8's CSS/Sass/customization model. That is predictable if Bootstrap is already your visual language. citeturn3search0 | Angular-native TypeScript components. The project moved unit tests to Vitest in v20. No dedicated consumer harness system comparable to Material's is documented. citeturn14search0 | Effective browser envelope is the intersection of Angular 22 and Bootstrap 5. Its layouts inherit Bootstrap responsiveness. Hydration has been reviewed in recent releases; component-level i18n is mainly relevant to date/time controls. citeturn14search0turn16search9 | Very few dependencies: Angular, Bootstrap CSS and Popper. No Material/CDK dependency. This simplicity is one of its best production qualities. citeturn3search0 |
+| **ngx-bootstrap** | Accessibility work exists, including recent ARIA changes such as `aria-selected` for typeahead, but current documentation provides less systematic accessibility assurance than the leaders. citeturn3search5 | The major architectural fact is v22's zoneless-only requirement. Current release notes say 21 components use `ChangeDetectionStrategy.Eager`; this needs workload-specific testing rather than assuming OnPush-like behavior. citeturn3search5 | Bootstrap-based styling and themes. Predictable for Bootstrap projects but less flexible as an independent design system. citeturn3search6 | Native TypeScript library with extensive demos and internal tests; the official site describes broad unit-test coverage. citeturn3search3 | Responsive behavior comes mainly from Bootstrap. Datepicker is highly configurable, including language/date formatting. No independent browser guarantee stronger than Angular/Bootstrap was found. citeturn15search1 | Angular + Bootstrap-oriented, with no special Material/NgRx coupling. Mandatory zoneless configuration is the significant Angular 22 integration constraint. citeturn3search5turn16search8 |
+
+### Bundle-size impact
+
+There is **no trustworthy current Angular 22 apples-to-apples bundle benchmark published across these six projects**. NG-ZORRO's FAQ, for example, quotes about 287 KB gzip for its documentation site, but a documentation application is not a library bundle benchmark and I therefore did not use that number to rank competitors. citeturn18search6
+
+The following numbers are **planning estimates**, not vendor measurements. They are intended to convey order of magnitude. Assume an Angular production build, Angular runtime excluded, gzip transfer size, per-component imports where supported, and ordinary configuration. A real project's result can easily differ by 50 percent or more because icon sets, date libraries, CSS frameworks, charts, locale data and reused dependencies alter the marginal cost. The architecture behind these estimates is documented by Material, Taiga, NG-ZORRO, ng-bootstrap and Spartan. citeturn5view0turn2search1turn18search4turn14search0turn4search9
+
+| Library | Small UI set: button + input + select + dialog + tooltip | Dashboard set: small set + table/date/nav/pagination | Bundle judgment |
+|---|---:|---:|---|
+| Angular Material | roughly **35 to 70 KB gzip** | roughly **90 to 160 KB** | Good tree-shaking; CDK dependencies get reused across controls |
+| Taiga UI | roughly **30 to 65 KB** | roughly **100 to 190 KB** | Very good modularity; optional packages prevent unrelated features entering the bundle |
+| NG-ZORRO | roughly **45 to 90 KB** | roughly **140 to 260 KB** | Larger design system and styling layer; separate imports are important |
+| Spartan | roughly **10 to 35 KB JS**, plus generated Tailwind CSS | roughly **40 to 100 KB**, highly recipe-dependent | Potentially excellent; cost moves into application-owned Tailwind/templates and any TanStack-style dependencies |
+| ng-bootstrap | roughly **15 to 35 KB JS**, plus Bootstrap CSS | roughly **45 to 80 KB** for the controls it can provide | Very lean Angular wrapper; global Bootstrap CSS is a fixed baseline |
+| ngx-bootstrap | roughly **20 to 45 KB JS**, plus Bootstrap CSS | roughly **55 to 100 KB** | Still relatively light, but workload-specific zoneless/Eager behavior matters |
+
+For a procurement or architecture decision, I would not accept those estimates as a release gate. Build the actual prototype and compare Angular CLI `stats-json`, initial-route transfer size, lazy-route chunks, hydration output if SSR is used, and interaction latency on a representative low-end mobile CPU. Angular's CLI explicitly supports browser-target-aware production builds, and NG-ZORRO itself recommends inspecting production source maps when bundle size is important. citeturn16search9turn18search6
+
+## Maintenance, GitHub health and production risks
+
+GitHub numbers below are snapshots around August 27, 2026 and will drift. Open issue counts are particularly easy to misread. Angular Material's 1,000-plus issues are partly a consequence of enormous usage and a shared Material/CDK repository, while a tiny project can have few issues simply because fewer applications exercise it. I therefore score maintenance using release recency, compatibility discipline and observable activity alongside raw counts. citeturn5view0turn18search5turn7view1turn7view2turn7view3turn7view4
+
+GitHub's rendered repository pages did not consistently expose a reliable branch-head "last commit" timestamp through the crawler. Rather than fabricate dates, the table reports the **latest verified release/tag activity** and marks branch-head time as unspecified where it could not be verified. That is a more reproducible maintenance signal than guessing from search-result timestamps.
+
+| Library | Stars | Forks | Open issues | Open PRs | Latest verified upstream activity | Release/PR pattern | License |
+|---|---:|---:|---:|---:|---|---|---|
+| **Angular Material/CDK** | ~25.0k | ~6.8k | ~1.2k | ~182 to 186 | v22.1 patch activity through Aug. 25, 2026; exact latest branch commit timestamp unspecified | Very high activity; follows Angular release/support policy. citeturn5view0turn19search7 | MIT |
+| **NG-ZORRO** | ~9.2k | ~4.1k | ~729 | ~59 | 22.0.1 tag `c59ade4`, Aug. 7, 2026 | Project documents roughly weekly patches and monthly minors; active PR/release flow. citeturn18search5turn16search1turn1search3 | MIT |
+| **Taiga UI** | ~4.0k | ~566 | ~101 | ~27 | 5.21.0, Aug. 24, 2026 | Very frequent feature/fix releases, including parallel maintenance work on supported lines. citeturn7view1turn2search7 | Apache-2.0 |
+| **Spartan** | ~2.9k | ~307 | ~58 | ~20 | 1.3.2 tag `a192292`, Aug. 20, 2026 | High current velocity. Several stable/beta releases landed during July and August. citeturn7view4turn15search0 | MIT |
+| **ng-bootstrap** | ~8.2k | ~1.6k | ~381 | ~58 | 21.0.0 tag `e29d14d`, Jun. 22, 2026 | Angular-major-aligned releases, less frequent than Taiga/Spartan but established and deliberate. citeturn7view2turn14search0 | MIT |
+| **ngx-bootstrap** | ~5.5k | ~1.7k | ~566 | ~44 | 22.0.0, Aug. 12, 2026 | Active major-version work and PR traffic, but a comparatively substantial bug backlog. citeturn7view3turn3search5 | MIT |
+
+All six licenses are permissive for normal commercial production use. Apache-2.0 additionally includes an explicit patent grant; MIT is simpler and equally common in frontend stacks. Licensing therefore does little to separate the six ranked FOSS projects. The licensing story changes sharply with PrimeNG 22, whose new PrimeUI licensing is why it is absent from the ranking. citeturn2search1turn18search5turn21search7
+
+The most relevant current defects and migration hazards are these:
+
+| Library | Important current/recent risk | Production interpretation |
+|---|---|---|
+| **Angular Material/CDK** | An open P2 issue reports CDK/Material table virtual-scroll shifting introduced in 21.1 and still reproducible after migration to Angular/CDK/Material 22.0.5. There is also an open v22 Material List issue concerning imperfect Material 3 spec alignment. citeturn19search17turn19search11 | Do a focused spike before committing to virtualized sticky tables. Ordinary Material forms/navigation remain much lower risk. |
+| **NG-ZORRO** | In v22, date components **no longer provide a date engine adapter by default**; applications must configure one. This is an intentional breaking migration change, not a random defect. citeturn18search0 | Date-heavy applications should make date-adapter migration an explicit work item and regression-test locale/time-zone behavior. |
+| **Taiga UI** | An open issue has documented nested virtual-scroll/CDK attachment problems; rapid releases also mean more frequent migration churn than conservative enterprise libraries. citeturn2search0turn2search7 | Test complex virtualized/nested data surfaces early. Use Taiga's `ng update`/Nx migrations rather than hand-editing major upgrades. |
+| **Spartan** | The Angular 22 transition surfaced issues such as duplicate output conflicts and TypeScript peer-range problems; current releases also contain recent combobox/autocomplete accessibility, popover and tooltip fixes. citeturn4search2turn4search8turn15search0 | Current velocity is reassuring, but this is still where I would expect more API/behavior churn. Pin versions and maintain strong browser-level tests. |
+| **ng-bootstrap** | 21.0.0 fixed a zoneless dropdown issue and changed accordion change detection to OnPush. Earlier releases contain several concrete ARIA and hydration fixes. citeturn14search0 | Low architectural risk, but test widgets you actually use. This library is narrow enough that targeted regression testing is inexpensive. |
+| **ngx-bootstrap** | Current Angular 22-era issues include NG0956-related reports around datepicker/pagination and change-detection behavior. v22 is zoneless-only. citeturn3search9turn3search5 | The zoneless requirement is the bigger issue than individual bugs. Migrating a ZoneJS-dependent application solely to adopt this library is hard to justify. |
+
+I found no major project-specific security advisory in the official repository/release material reviewed for these six projects. That statement has a deliberately narrow meaning. It is not a substitute for scanning the exact dependency lockfile deployed by your application, and it does not cover future vulnerabilities in Angular, Bootstrap, Popper, date libraries, sanitizers, Tailwind tooling or other transitive dependencies. Angular itself has a defined LTS policy for security fixes, so staying within supported Angular and library branches remains important. citeturn16search3
+
+A useful comparison point is Clarity. Although I excluded it because Angular 22 support is unspecified, its accessibility program is unusually strong: Clarity says it works with a dedicated accessibility team against WCAG 2.1 AA and exposes a VPAT, while its datagrid is explicitly designed for large datasets. Version 18.2.2 is actively maintained. Once the project explicitly commits to Angular 22, it deserves to enter this ranking near the upper half rather than being dismissed as stale. citeturn23search10turn23search4turn22view0
+
+## Scoring model and final ranking
+
+I used a 100-point weighted model. Every factor is scored from 0 to 10 before applying its weight.
+
+| Factor | Weight | What earns a high score |
+|---|---:|---|
+| **Angular 22 compatibility** | **20%** | Explicit Angular 22 support, correct peer dependencies, current v22 release/migration guidance, no restrictive configuration surprises |
+| **Component coverage and depth** | **18%** | Broad real-world component families, capable table/forms/navigation/overlays, specialist enterprise controls |
+| **Accessibility** | **15%** | Semantic/ARIA architecture, keyboard/focus handling, screen-reader testing, WCAG documentation, accessible test practices |
+| **Performance and bundle architecture** | **12%** | Tree-shaking, granular entry points, efficient change detection/signals, limited forced dependencies, virtualized data support |
+| **Maintenance and community** | **15%** | Current releases, predictable Angular upgrades, issue/PR activity, established user base, sensible maintenance policy |
+| **Documentation and testing** | **8%** | Complete APIs/examples/migrations, TypeScript quality, testing helpers and reproducible examples |
+| **License** | **5%** | Clear permissive FOSS licensing suitable for commercial production |
+| **Angular ecosystem integration** | **7%** | CDK/CLI/Nx/Forms/SSR/zoneless compatibility and useful integrations without unnecessary lock-in |
+
+Compatibility receives the largest individual weight because a library that merely happens to compile today can become the blocking dependency on Angular 23. Accessibility is also intentionally heavy. Retrofitting keyboard navigation, focus trapping and screen-reader semantics across dozens of widgets is much more expensive than changing colors. Component count gets 18 percent because missing a serious grid or file workflow often forces a second design system into the same application.
+
+Performance is scored on architecture rather than pretending the estimated gzip ranges above are laboratory measurements. Maintenance scores also avoid treating stars as votes for code quality. These judgments are based on the projects' current compatibility statements, engineering documentation and release/repository health. citeturn5view0turn18search1turn2search1turn14search0turn3search5turn4search9
+
+| Library | Compat. 20% | Components 18% | A11y 15% | Perf. 12% | Maint. 15% | Docs 8% | License 5% | Ecosystem 7% | **Total** |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **Angular Material + CDK** | 10.0 | 7.5 | 9.5 | 8.5 | 10.0 | 9.5 | 10.0 | 10.0 | **92.5** |
+| **Taiga UI** | 9.5 | 10.0 | 8.0 | 9.0 | 9.0 | 8.5 | 10.0 | 8.0 | **90.7** |
+| **NG-ZORRO** | 10.0 | 9.5 | 7.5 | 8.0 | 8.5 | 9.0 | 10.0 | 8.5 | **88.8** |
+| **Spartan** | 9.0 | 8.0 | 9.0 | 9.0 | 8.0 | 8.0 | 10.0 | 7.5 | **85.3** |
+| **ng-bootstrap** | 10.0 | 5.5 | 8.5 | 9.0 | 8.0 | 8.5 | 10.0 | 7.0 | **82.2** |
+| **ngx-bootstrap** | 8.5 | 5.5 | 6.5 | 7.5 | 7.5 | 7.5 | 10.0 | 6.0 | **72.1** |
+
+**Why Material stays first despite lower component coverage.** Its deficit is obvious and manageable. You may need a separate grid/chart/editor solution. In exchange, you get the Angular team's own component/CDK ecosystem, explicit accessibility targets, supported screen-reader testing, stable harnesses, and an upgrade lifecycle tied to Angular itself. In a five-year enterprise application, those properties are more valuable than having every widget under one import prefix. citeturn5view0turn12search1turn19search3
+
+**Why Taiga nearly catches it.** Taiga covers many things Material deliberately leaves to third parties and has excellent modular architecture, testing support, i18n, RTL and SSR design. I docked compatibility slightly because its table says Angular 19 through "latest" rather than naming 22, and accessibility because the reviewed documentation does not provide the same explicit screen-reader/WCAG assurance level as Material. citeturn2search1turn17search0turn17search1turn17search2
+
+**Why NG-ZORRO is third rather than first.** For admin interfaces, component depth is arguably better than Material. Its table, tree, upload, cascader, transfer and responsive enterprise patterns are genuinely useful. The score difference comes mostly from accessibility assurance, somewhat heavier presentation infrastructure, and a larger current issue backlog. The explicit Angular 22 support itself is excellent. citeturn18search1turn18search5turn13search10
+
+**Why Spartan scores well despite its age.** The Brain/Helm separation solves a real problem: accessible behavior can stay upstream while product teams own visual styling. Signals, SSR, zoneless support and real-browser accessibility testing are aligned with modern Angular. Its deduction is mostly maturity and API churn risk. citeturn4search9turn15search0
+
+**Why the two Bootstrap libraries are lower.** Their narrow scope is both their strength and limitation. They are great ways to add Angular behavior to a Bootstrap application, but neither is a comparable substitute for Taiga or NG-ZORRO when the requirement is a complete enterprise component platform. ng-bootstrap gets the stronger recommendation because its v21 Angular 22 support is straightforward and does not impose ngx-bootstrap v22's zoneless-only architectural condition. citeturn3search0turn14search0turn3search5
+
+## Production recommendations by application type
+
+| Use case | First choice | Strong alternative | Why |
+|---|---|---|---|
+| **Large enterprise application** | **Angular Material + CDK** | **Taiga UI** | Material gives the lowest framework-upgrade, accessibility and testing risk. Taiga becomes more attractive when the application needs many specialist inputs/data controls and you want fewer third-party adjunct libraries. citeturn5view0turn2search1 |
+| **Admin dashboard / back-office console** | **Taiga UI** | **NG-ZORRO** | Both have materially richer data-entry/data-display coverage than Material alone. NG-ZORRO is especially good when Ant Design's dense information architecture suits the product; Taiga has charts/mobile/table add-ons and a highly modular Angular architecture. citeturn13search10turn17search6turn2search1 |
+| **Public-facing site / branded product** | **Angular Material** for conservative delivery, **Spartan** for a custom design system | **Taiga UI** | Material is easiest to govern for accessibility. Spartan is more attractive when looking recognizably "Material" is undesirable and the team wants control over every Tailwind template while retaining accessible primitives. citeturn5view0turn4search9 |
+| **Mobile PWA** | **Taiga UI** | **Angular Material** | Taiga has dedicated mobile functionality plus responsive/RTL/SSR support. Material remains extremely strong because it is explicitly designed for mobile and desktop and sits directly on Angular/CDK. citeturn2search1turn17search2turn5view0 |
+| **Existing Bootstrap application moving to Angular 22** | **ng-bootstrap** | **ngx-bootstrap**, only if already invested and moving zoneless | ng-bootstrap's Angular 22 migration is less architecturally restrictive. Both preserve Bootstrap's existing design/CSS investment. citeturn14search0turn3search5 |
+| **Design-system team building bespoke UI** | **Spartan Brain** | **Angular CDK + Angular Aria** | Spartan gives ready-made accessible headless behavior plus application-owned Helm styling. Angular 22's stable Angular Aria and CDK are the more conservative primitives-first route when the organization is prepared to implement more components itself. citeturn4search9turn16search4turn19search3 |
+
+For an **enterprise application expected to live through several Angular majors**, my default architecture would be Angular Material/CDK for structural and interactive primitives, with narrowly chosen specialist packages for whatever Material intentionally lacks. Mixing an entire second design system just to obtain one advanced grid is usually a mistake. It multiplies CSS tokens, overlays, focus behavior, locale configuration, icon systems and upgrade schedules.
+
+For a **new admin product**, I would probably choose Taiga over Material. The richer table/data-entry surface is worth a lot in back-office software, and Taiga's architecture is unusually disciplined for a library of its size. NG-ZORRO would move to first place when Ant Design is already accepted by the product/design organization or when components such as cascader, transfer, tree-select and sophisticated upload workflows are routine. citeturn2search1turn18search1turn18search4
+
+For a **highly branded public application**, Spartan is the one I would prototype. There is something appealing about keeping accessible state/focus behavior in a maintained primitive while actually owning the markup and Tailwind styling that reaches users. I would still require automated axe-style scans, keyboard scenarios and browser E2E tests in the application CI because the project does not yet have Material's longevity. Spartan's own rapid accessibility fixes are encouraging, but also evidence that the library is still settling. citeturn4search9turn15search0
+
+I would **not start a new Angular 22 project on ngx-bootstrap solely because it is familiar**. Version 22's zoneless-only requirement means the decision reaches into application architecture. Angular itself now considers zoneless production-ready and documents benefits such as avoiding ZoneJS browser API patching, so zoneless is a perfectly defensible direction. The questionable part is allowing a UI library to dictate the timing of that transition. citeturn3search5turn16search8
+
+## Migration checklist, risk controls and key sources
+
+For an Angular 22 migration, first align the platform before touching UI code. Angular 22 requires TypeScript 6.0.x and specific Node lines, so an apparently "UI library" failure can actually be a compiler/runtime compatibility problem. Update Angular CLI and core through `ng update`, then move the component library using its official migration tooling where available. Angular recommends using the latest patch in the target major. citeturn16search0turn16search10
+
+A production migration should cover these checks:
+
+| Migration area | What to verify |
+|---|---|
+| **Runtime/toolchain** | Pin an Angular 22-compatible Node version, TypeScript `>=6.0 <6.1`, Angular CLI/core and RxJS before upgrading components. citeturn16search0 |
+| **Change detection** | Decide explicitly whether the application remains ZoneJS-based or moves zoneless. This is mandatory before choosing ngx-bootstrap 22; NG-ZORRO and current Angular support zoneless without making that same restriction. citeturn3search5turn18search1turn16search8 |
+| **Theming** | Screenshot critical screens before migration. Material M3 overrides, NG-ZORRO Less variables, Taiga CSS variables, Bootstrap Sass, and Spartan source/Tailwind each have very different upgrade failure modes. citeturn18search3turn17search7turn4search9 |
+| **Forms and dates** | Exercise Signal Forms/Reactive Forms, validation messages, locale switching, date parsing and time zones. NG-ZORRO 22 requires an explicit date adapter. citeturn18search0turn16search4 |
+| **Tables and virtualization** | Benchmark realistic row counts, sticky headers, dynamic heights and keyboard navigation. Material currently has an open Angular 22-era virtual-scroll/table regression worth reproducing against your exact design. citeturn19search17 |
+| **Accessibility** | Regression-test tab order, focus return after dialogs, Escape behavior, visible focus, screen-reader names/states, reduced motion and 200 percent zoom. Do this regardless of library claims. Material and Spartan give particularly useful foundations for this work. citeturn5view0turn4search9turn17search9 |
+| **SSR/hydration** | Run server rendering and hydration tests for overlays, portals, dates and browser-global access. Taiga explicitly abstracts browser globals; ng-bootstrap has done hydration-specific reviews in recent releases. citeturn17search3turn14search0 |
+| **i18n and RTL** | Test translated strings at their longest expected lengths, not only English. Exercise RTL separately. Taiga and NG-ZORRO have particularly developed built-in locale systems. citeturn17search1turn17search2turn13search1 |
+| **Bundle/performance budget** | Record initial JS/CSS, route chunks, LCP/INP and a representative table/dialog interaction before and after migration. Treat the bundle ranges in this report only as planning bands. |
+| **Dependency/security audit** | Scan the deployed lockfile, not only the top-level UI package. Re-run after every library patch because date, positioning, icon and CSS packages can introduce separate advisories. |
+| **Release pinning** | Start on the latest stable patch, avoid prereleases in production unless fixing a blocking defect, and subscribe to the chosen project's release notes/issues for the next Angular major. Angular itself recommends the latest patch release. citeturn16search10 |
+
+A few risk controls are worth making policy rather than one-off migration tasks. Keep UI-library imports behind application-level wrapper components for business-critical controls. That does not mean wrapping every button. It means isolating high-coupling components such as tables, date pickers, file upload, dialogs and rich selects so an eventual library replacement does not touch hundreds of feature templates.
+
+For data-heavy applications, create a permanent performance fixture containing the actual column count, row templates, formatting pipes and interaction patterns your product uses. A "10,000 empty rows" demo tells you surprisingly little about a real enterprise grid. Material's current virtual-scroll regression is a good example of why feature-specific testing matters more than a generic framework benchmark. citeturn19search17
+
+For accessibility, library compliance should be treated as a floor. Clarity's explicit WCAG 2.1 AA work and Material's screen-reader matrix show what strong upstream discipline looks like, while Spartan's focus/keyboard architecture is a good modern model. Application code can still destroy those guarantees with inaccessible labels, custom click handlers, bad focus restoration or hostile responsive CSS. citeturn23search10turn5view0turn4search9
+
+For licensing, put PrimeNG behind an explicit architecture/procurement decision rather than assuming historical MIT terms still apply to future majors. PrimeTek explicitly says existing MIT releases stay MIT while development after that transition moves under PrimeUI. That is precisely the sort of dependency-policy change that should be caught before an Angular-major migration reaches production. citeturn21search7turn8search2
+
+Key primary sources used for this assessment:
+
+| Project / topic | Key URL |
+|---|---|
+| Angular 22 version compatibility | `https://angular.dev/reference/versions` |
+| Angular release/support policy | `https://angular.dev/reference/releases` |
+| Angular 22 release overview | `https://angular.dev/events/v22` |
+| Angular Material documentation | `https://material.angular.dev/` |
+| Angular Material/CDK repository | `https://github.com/angular/components` |
+| Angular Material/CDK releases | `https://github.com/angular/components/releases` |
+| NG-ZORRO documentation | `https://ng.ant.design/` |
+| NG-ZORRO repository | `https://github.com/NG-ZORRO/ng-zorro-antd` |
+| NG-ZORRO releases | `https://github.com/NG-ZORRO/ng-zorro-antd/releases` |
+| NG-ZORRO v22 date-adapter change | `https://ng.ant.design/docs/date-adapter/en` |
+| Taiga UI documentation | `https://taiga-ui.dev/` |
+| Taiga UI browser support | `https://taiga-ui.dev/info/browser-support/` |
+| Taiga UI i18n | `https://taiga-ui.dev/i18n/` |
+| Taiga UI repository | `https://github.com/taiga-family/taiga-ui` |
+| Taiga UI releases | `https://github.com/taiga-family/taiga-ui/releases` |
+| ng-bootstrap repository | `https://github.com/ng-bootstrap/ng-bootstrap` |
+| ng-bootstrap releases | `https://github.com/ng-bootstrap/ng-bootstrap/releases` |
+| ngx-bootstrap documentation | `https://valor-software.com/ngx-bootstrap/` |
+| ngx-bootstrap repository | `https://github.com/valor-software/ngx-bootstrap` |
+| ngx-bootstrap releases | `https://github.com/valor-software/ngx-bootstrap/releases` |
+| Spartan documentation | `https://www.spartan.ng/` |
+| Spartan repository | `https://github.com/spartan-ng/spartan` |
+| Spartan releases | `https://github.com/spartan-ng/spartan/releases` |
+| Clarity support policy | `https://clarity.design/pages/support-policies` |
+| Clarity accessibility | `https://clarity.design/pages/accessibility` |
+| Clarity Angular repository | `https://github.com/vmware-clarity/ng-clarity` |
+| PrimeNG archived MIT repository and licensing notice | `https://github.com/primefaces/primeng` |
+| PrimeUI licensing transition | `https://primeui.dev/nextchapter` |
+| Nebular Angular 22 support request | `https://github.com/akveo/nebular/issues/3314` |
+
+The source base is intentionally weighted toward official project documentation, release notes and repositories. The hardest data point to normalize is bundle size, because none of these projects publishes a reproducible Angular 22 benchmark using the same components and build configuration. For that reason, the bundle figures above are explicitly estimates and performance receives its score primarily from observable architecture: import granularity, tree-shaking, change-detection strategy, dependency footprint and virtualization support. Everything else in the final ranking has substantially firmer primary-source evidence.
